@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The sequence $E$ has exponential generating function $\\sec x+\\tan x$. Its coefficients are specified by $E(0)=E(1)=1$ and, for $n\\ge 0$,\n$$\nE(n+2)=\\sum_{i=0}^{n}\\binom{n}{i}E(i)E(n+1-i).\n$$",
+      "id": "ordinary-euler-carrier",
+      "lean_fragment": "  ordinaryEuler : ℕ → ℕ\n    | 0 => 1\n    | 1 => 1\n    | n + 2 =>\n      ∑ i : Fin (n + 1), n.choose i * ordinaryEuler i * ordinaryEuler (n + 1 - i.val)\n  termination_by n => n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all nonnegative integers $k,m,d$ with $d>2$, prove the implication\n$$\nd\\mid E(k)\\quad\\Longrightarrow\\quad d\\mid E\\bigl(k+m\\varphi(d)\\bigr).\n$$",
+      "id": "all-moduli",
+      "lean_fragment": "(∀ k m d : ℕ, 2 < d → d ∣ ordinaryEuler k →\n    d ∣ ordinaryEuler (k + m * Nat.totient d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Also prove the stated particular case. For all nonnegative integers $k,m$ with $k\\ne 3$,\n$$\nE(k)\\mid E\\bigl(k+m\\varphi(E(k))\\bigr).\n$$",
+      "id": "particular-family",
+      "lean_fragment": "(∀ k m : ℕ, k ≠ 3 →\n    ordinaryEuler k ∣ ordinaryEuler (k + m * Nat.totient (ordinaryEuler k)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a42d77529b0104c1a38a67f422b09dae387833c5",
+  "reading": {
+    "en": {
+      "contribution": "The formal target makes the ordinary sequence explicit by its binomial recurrence and states both universal divisibility assertions over natural numbers. The known paired Trureturing declarations concern precisely these two obligations.",
+      "credit": "Mikhail Kurkov posed Conjecture 2 in OEIS A386381, whose entry credits him on 20 July 2025. Paul Thomas Young’s 2001 paper supplies the earlier corrected congruence cited in the fixed bibliography. Trureturing provides the later complete formal solution to both assertions.",
+      "motivation": "Kurkov asked whether divisibility of an ordinary Euler up/down number persists at indices separated by multiples of the totient of the divisor. He also asked for the family obtained by taking the Euler number itself as divisor, excluding index three.",
+      "statement": "Let $E(n)$ be the ordinary Euler up/down numbers (OEIS A000111), indexed from zero, and let $\\varphi$ be Euler’s totient function (OEIS A000010).\n\nFor all nonnegative integers $k,m,d$ with $d>2$, prove the implication\n$$\nd\\mid E(k)\\quad\\Longrightarrow\\quad d\\mid E\\bigl(k+m\\varphi(d)\\bigr).\n$$\n\nAlso prove the stated particular case. For all nonnegative integers $k,m$ with $k\\ne 3$,\n$$\nE(k)\\mid E\\bigl(k+m\\varphi(E(k))\\bigr).\n$$",
+      "title": "Kurkov’s Conjecture 2 on totient shifts of ordinary Euler numbers"
+    },
+    "zh": {
+      "contribution": "形式化目标通过二项式系数递推精确定义普通欧拉交错数，保留自然数上的两条全称整除断言。Trureturing 的两个固定上游声明分别覆盖这两项证明义务。",
+      "credit": "Mikhail Kurkov 是 OEIS A386381 猜想二的原提出者，条目署名日期为二〇二五年七月二十日。固定书目记载 Paul Thomas Young 二〇〇一年论文提供的修正同余这一先前成果。Trureturing 随后给出两条断言的完整形式化解答。",
+      "motivation": "Kurkov 询问普通欧拉交错数的整除性质能否沿以除数的欧拉函数值为步长的指标等差数列延续，并提出以该项欧拉数自身为除数、排除指标三的特例。",
+      "statement": "设 $E(n)$ 为从零编号的普通欧拉交错数（OEIS A000111），$\\varphi$ 为欧拉函数（OEIS A000010）。\n\n证明对任意非负整数 $k,m,d$，若 $d>2$，则\n$$\nd\\mid E(k)\\quad\\Longrightarrow\\quad d\\mid E\\bigl(k+m\\varphi(d)\\bigr).\n$$\n\n并证明原文所列的特例。对任意非负整数 $k,m$，若 $k\\ne 3$，则\n$$\nE(k)\\mid E\\bigl(k+m\\varphi(E(k))\\bigr).\n$$",
+      "title": "Kurkov 关于普通欧拉数的欧拉函数步长猜想（猜想 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-225806-8F71-KurkovA386381OrdinaryEulerTotientPropagation",
+  "review_scope": {
+    "boundary_cases": "Both statements include zero shifts. The main assertion includes every starting index and every modulus above two. The particular assertion includes indices zero, one and two, excludes exactly index three, and includes every index from four onward.",
+    "correspondence": {
+      "conclusion": "The first clause propagates divisibility by the original modulus after a multiple of its totient. The second propagates divisibility by the original Euler number after a multiple of that number’s totient.",
+      "correspondence": "The frozen Target.lean states the conjunction of these two implications with a locally defined ordinary sequence. The published English and Chinese fields both preserve the same formulas, domains, and exception.",
+      "definitions": "The ordinary Euler up/down numbers start at zero and have exponential generating function secant plus tangent. The displayed recurrence determines precisely this sequence. Nat.totient represents the Euler totient function.",
+      "hypotheses": "The main assertion requires a natural modulus strictly above two and divisibility at the starting index. The particular family requires only a natural starting index different from three. Both allow every natural shift multiplier.",
+      "reviewer": "site-review-XRjlGjI3DVEKRU4GJXSSz_ZusRvVdJP-ZhKU8A0rfuY",
+      "scope": "The target is the complete external Conjecture 2, including its stated particular assertion. Conjecture 1 on the weighted diagonal and Luschny’s separate sequence divisibility conjecture have distinct objects and scopes.",
+      "source_statement": "OEIS A386381 revision 41, dated 3 December 2026, gives the complete Conjecture 2 paragraph and identifies E with A000111 and phi with A000010. The entry attribution names Mikhail Kurkov."
+    },
+    "dependencies": "The formal statement relies on Mathlib natural arithmetic, finite sums, binomial coefficients, natural divisibility and Euler totient. The known proof refers to fixed Trureturing declarations and the identical recurrence of the upstream carrier.",
+    "domains": "All indices, multipliers, and the ordinary Euler sequence values are natural numbers. All moduli in the main clause are natural numbers greater than two.",
+    "nonvacuity": "The ordinary sequence has values one, one, one, two and five at the first five indices. The main clause has a genuine divisibility premise at index four with modulus five, and the particular clause also has non-unit examples.",
+    "preparer": "site-publication-a42d77529b0104c1a38a67f422b09dae387833c5",
+    "reviewer": "site-review-XRjlGjI3DVEKRU4GJXSSz_ZusRvVdJP-ZhKU8A0rfuY",
+    "source_sha256": "768d18879523176155974884880a98837dae258839f5c05b15024e89dc959703",
+    "target_digest": "544e9fa36d2488dbc6a68fa5cf80145c9f69f97124d2790f01be32c5bf79513c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS A386381, revision 41 (3 December 2026), FORMULA, the full “Conjecture 2” paragraph including the “In particular” sentence.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov posed both assertions in OEIS A386381. Paul Thomas Young supplied the corrected congruence underlying the odd-prime-power step. The pinned TrureTuring proof establishes both assertions for the ordinary sequence.",
+    "revision": "a42d77529b0104c1a38a67f422b09dae387833c5",
+    "sha256": "768d18879523176155974884880a98837dae258839f5c05b15024e89dc959703"
+  },
+  "source_digest": "768d18879523176155974884880a98837dae258839f5c05b15024e89dc959703",
+  "sources": {
+    "README.md": {
+      "sha256": "768d18879523176155974884880a98837dae258839f5c05b15024e89dc959703"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The two assertions of OEIS A386381 Conjecture 2. -/\ndef wishpool_target_prop : Prop :=\n  (∀ k m d : ℕ, 2 < d → d ∣ ordinaryEuler k →\n    d ∣ ordinaryEuler (k + m * Nat.totient d)) ∧\n  (∀ k m : ℕ, k ≠ 3 →\n    ordinaryEuler k ∣ ordinaryEuler (k + m * Nat.totient (ordinaryEuler k)))\nwhere\n  ordinaryEuler : ℕ → ℕ\n    | 0 => 1\n    | 1 => 1\n    | n + 2 =>\n      ∑ i : Fin (n + 1), n.choose i * ordinaryEuler i * ordinaryEuler (n + 1 - i.val)\n  termination_by n => n\n",
+    "state": "preparing",
+    "target_digest": "544e9fa36d2488dbc6a68fa5cf80145c9f69f97124d2790f01be32c5bf79513c"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recurrence starts with n equal to zero and gives E of two equal to one. The next two values are two and five, as recorded in the fixed source dossier and carrier.",
+      "clause": "ordinary-euler-carrier",
+      "conclusion": "The local ordinaryEuler function is completely specified by the two initial values and the same binomial recurrence for all subsequent terms. Both conjecture clauses use this single carrier.",
+      "definitions": "The ordinary Euler up/down sequence has exponential generating function secant plus tangent. Its second derivative is the product of the series and its first derivative, yielding the displayed positive recurrence. The two base cases and Fin index range match the fixed carrier E exactly.",
+      "dependencies": "The target uses Mathlib natural numbers, binomial coefficients and finite sums. The fixed Library note at lines 26–36 and the carrier definition E at lines 267–271 independently specify the same recurrence.",
+      "hypotheses": "The recurrence requires only a nonnegative index. The two initial values equal one, and the summation indices never exceed n, so the natural subtraction in the second factor agrees with ordinary integer subtraction.",
+      "nonvacuity": "Every recursive argument belongs to the previously defined range: the first index is at most n and the second is between one and n plus one. Thus the recurrence determines actual natural values.",
+      "quantifiers": "The recurrence ranges over every natural index n and every summation index from zero through n inclusive.",
+      "scope_and_credit": "OEIS A386381 explicitly identifies E with A000111, whose name and generating function appear in the frozen source page. The carrier definition serves Kurkov’s ordinary Conjecture 2, and the Trureturing proof uses this same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m is zero the consequent is the premise. The cases d equal to zero, one or two lie outside the explicit strict lower bound. All early indices, even moduli and composite moduli satisfy the same quantifier scope.",
+      "clause": "all-moduli",
+      "conclusion": "The consequent is divisibility by the same d of the Euler value at the original index plus m times the totient of d. Commutativity of addition identifies this index with the order written in the OEIS paragraph.",
+      "definitions": "ordinaryEuler is the offset-zero ordinary A000111 recurrence. Nat.totient is the Euler totient A000010, and the natural divisibility relation is the standard existence of an integer multiple within the natural numbers.",
+      "dependencies": "Only the recursive carrier, natural multiplication and addition, natural divisibility and Nat.totient occur in the target. The pinned theorem divisor_propagation at lines 275–296 has exactly these premises and consequent.",
+      "hypotheses": "The two source premises are exactly that d is greater than two and divides the ordinary Euler number at index k. Lean encodes each as a premise of the implication, with every nonnegative k and m retained.",
+      "nonvacuity": "The ordinary sequence has E of four equal to five. Thus k equal to four and d equal to five give a genuine instance of the divisibility hypothesis, with every natural m admitted.",
+      "quantifiers": "Every natural k, m and d is universally quantified. The modulus lower bound is expressed as 2 < d and both divisibility statements use natural numbers.",
+      "scope_and_credit": "This is the main assertion of Mikhail Kurkov’s Conjecture 2 in revision 41 of OEIS A386381. The dossier also records revision 27 with the same statement. Young’s corrected congruence supplies earlier mathematical background and the Trureturing declaration covers the full implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed carrier gives value one at indices zero, one and two and value two at index three. The source excludes three, where the shift by totient of two takes index three to four, with value five. Zero shifts are allowed throughout.",
+      "clause": "particular-family",
+      "conclusion": "The assertion is that the ordinary Euler number at k divides the ordinary Euler number at the shifted index. The nesting of the totient and Euler number agrees with the source’s parenthesized argument.",
+      "definitions": "The divisor is ordinaryEuler k and the step is its Euler totient. The same ordinary carrier is evaluated at the index k plus m times Nat.totient of ordinaryEuler k.",
+      "dependencies": "The target uses the same recursive carrier and Nat.totient as the main clause. The pinned particular theorem at lines 300–305 proves this whole family, including its early unit-divisor cases.",
+      "hypotheses": "The sole premise is the exclusion of index three. Lean includes the original small indices zero, one and two and retains m equal to zero, as well as every later index.",
+      "nonvacuity": "The permitted index zero already produces an unconditional instance for every m. The permitted index four has divisor five, so the family also contains genuinely non-unit divisors.",
+      "quantifiers": "Every pair of natural numbers k and m is universally quantified, with the explicit condition that k differs from three. This exactly covers the source’s stated particular family.",
+      "scope_and_credit": "The In particular sentence is explicitly part of Kurkov’s Conjecture 2 and is preserved as the second conjunct. The fixed Trureturing declaration particular directly addresses this source obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf6078bb1fedfbb916482d8bf290ddf2f9de26c577fb9638694e23c68396346c",
+  "repository": "lean4human/L4H-20261210-225806-8F71-KurkovA386381OrdinaryEulerTotientPropagation",
+  "reviewer_operation": "site-review-XRjlGjI3DVEKRU4GJXSSz_ZusRvVdJP-ZhKU8A0rfuY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire Conjecture 2 paragraph in the decoded revision 41 OEIS source contains two assertions. The first matches the all-moduli clause, the second matches the particular-family clause including its unique exception, and the preceding source definition fixes A000111 and A000010. Both language fields and frozen manuscript reproduce the two formulas and carrier recurrence. The separate Conjecture 1 and later Luschny notes have distinct weighted-sequence content. The target conjunction contains both requested assertions with exactly their quantifiers and premises.",
+  "source_digest": "768d18879523176155974884880a98837dae258839f5c05b15024e89dc959703",
+  "target_id": "proposition"
+}
