@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-225806-8F71-KurkovA386381OrdinaryEulerTotientPropagation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $E(n)$ be the ordinary Euler up/down numbers (OEIS A000111), indexed from zero, and let $\\varphi$ be Euler’s totient function (OEIS A000010).\n\nFor all nonnegative integers $k,m,d$ with $d>2$, prove the implication\n$$\nd\\mid E(k)\\quad\\Longrightarrow\\quad d\\mid E\\bigl(k+m\\varphi(d)\\bigr).\n$$\n\nAlso prove the stated particular case. For all nonnegative integers $k,m$ with $k\\ne 3$,\n$$\nE(k)\\mid E\\bigl(k+m\\varphi(E(k))\\bigr).\n$$",
+          "title": "Kurkov’s Conjecture 2 on totient shifts of ordinary Euler numbers",
+          "value": "Divisibility of an ordinary Euler number by a modulus greater than two persists along the progression whose step is the totient of that modulus. The particular family uses the Euler number itself as the modulus, with index three excluded."
+        },
+        "zh": {
+          "statement": "设 $E(n)$ 为从零编号的普通欧拉交错数（OEIS A000111），$\\varphi$ 为欧拉函数（OEIS A000010）。\n\n证明对任意非负整数 $k,m,d$，若 $d>2$，则\n$$\nd\\mid E(k)\\quad\\Longrightarrow\\quad d\\mid E\\bigl(k+m\\varphi(d)\\bigr).\n$$\n\n并证明原文所列的特例。对任意非负整数 $k,m$，若 $k\\ne 3$，则\n$$\nE(k)\\mid E\\bigl(k+m\\varphi(E(k))\\bigr).\n$$",
+          "title": "Kurkov 关于普通欧拉数的欧拉函数步长猜想（猜想 2）",
+          "value": "普通欧拉数一旦在某个指标处被大于二的模数整除，该整除关系便沿以模数的欧拉函数值为公差的等差数列延续。特例取该项欧拉数本身为模数，并排除指标三。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A386381, revision 41 (3 December 2026), FORMULA, the full “Conjecture 2” paragraph including the “In particular” sentence.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov posed both assertions in OEIS A386381. Paul Thomas Young supplied the corrected congruence underlying the odd-prime-power step. The pinned TrureTuring proof establishes both assertions for the ordinary sequence.",
+        "revision": "a42d77529b0104c1a38a67f422b09dae387833c5",
+        "sha256": "768d18879523176155974884880a98837dae258839f5c05b15024e89dc959703"
+      },
+      "state": "preparing",
+      "target_digest": "544e9fa36d2488dbc6a68fa5cf80145c9f69f97124d2790f01be32c5bf79513c"
+    }
+  }
 }
