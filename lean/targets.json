@@ -24,6 +24,30 @@
           "value": "普通欧拉数一旦在某个指标处被大于二的模数整除，该整除关系便沿以模数的欧拉函数值为公差的等差数列延续。特例取该项欧拉数本身为模数，并排除指标三。"
         }
       },
+      "review": {
+        "boundary_cases": "Both statements include zero shifts. The main assertion includes every starting index and every modulus above two. The particular assertion includes indices zero, one and two, excludes exactly index three, and includes every index from four onward.",
+        "correspondence": {
+          "conclusion": "The first clause propagates divisibility by the original modulus after a multiple of its totient. The second propagates divisibility by the original Euler number after a multiple of that number’s totient.",
+          "correspondence": "The frozen Target.lean states the conjunction of these two implications with a locally defined ordinary sequence. The published English and Chinese fields both preserve the same formulas, domains, and exception.",
+          "definitions": "The ordinary Euler up/down numbers start at zero and have exponential generating function secant plus tangent. The displayed recurrence determines precisely this sequence. Nat.totient represents the Euler totient function.",
+          "hypotheses": "The main assertion requires a natural modulus strictly above two and divisibility at the starting index. The particular family requires only a natural starting index different from three. Both allow every natural shift multiplier.",
+          "reviewer": "site-review-XRjlGjI3DVEKRU4GJXSSz_ZusRvVdJP-ZhKU8A0rfuY",
+          "scope": "The target is the complete external Conjecture 2, including its stated particular assertion. Conjecture 1 on the weighted diagonal and Luschny’s separate sequence divisibility conjecture have distinct objects and scopes.",
+          "source_statement": "OEIS A386381 revision 41, dated 3 December 2026, gives the complete Conjecture 2 paragraph and identifies E with A000111 and phi with A000010. The entry attribution names Mikhail Kurkov."
+        },
+        "dependencies": "The formal statement relies on Mathlib natural arithmetic, finite sums, binomial coefficients, natural divisibility and Euler totient. The known proof refers to fixed Trureturing declarations and the identical recurrence of the upstream carrier.",
+        "domains": "All indices, multipliers, and the ordinary Euler sequence values are natural numbers. All moduli in the main clause are natural numbers greater than two.",
+        "evidence": {
+          "audit_sha256": "d9aece4e87cde3259fcf3b55fc29cf6b5de134e7fdf423a83b9e3bd9bd9b23a8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf6078bb1fedfbb916482d8bf290ddf2f9de26c577fb9638694e23c68396346c"
+        },
+        "nonvacuity": "The ordinary sequence has values one, one, one, two and five at the first five indices. The main clause has a genuine divisibility premise at index four with modulus five, and the particular clause also has non-unit examples.",
+        "preparer": "site-publication-a42d77529b0104c1a38a67f422b09dae387833c5",
+        "reviewer": "site-review-XRjlGjI3DVEKRU4GJXSSz_ZusRvVdJP-ZhKU8A0rfuY",
+        "source_sha256": "768d18879523176155974884880a98837dae258839f5c05b15024e89dc959703",
+        "target_digest": "544e9fa36d2488dbc6a68fa5cf80145c9f69f97124d2790f01be32c5bf79513c"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "a42d77529b0104c1a38a67f422b09dae387833c5",
         "sha256": "768d18879523176155974884880a98837dae258839f5c05b15024e89dc959703"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "544e9fa36d2488dbc6a68fa5cf80145c9f69f97124d2790f01be32c5bf79513c"
     }
   }
